@@ -4,7 +4,7 @@ Plataforma web em que tutores cadastram seus pets e agendam consultas em horári
 
 Avaliação Prática Individual de Desenvolvimento Front-end · Miguel Angel Ojopi Rivero
 
-**Aplicação publicada:** _link da Vercel (preencher após o deploy)_
+**Aplicação publicada:** https://agendamento-vet-flax.vercel.app
 
 ## Funcionalidades
 - Cadastro, login e logout com Supabase Auth. Todo cadastro nasce com o perfil `usuario`.
