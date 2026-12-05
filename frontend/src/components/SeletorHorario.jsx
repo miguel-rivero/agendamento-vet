@@ -16,7 +16,7 @@ export default function SeletorHorario({ horarios, valor, aoMudar, erro }) {
               onChange={() => aoMudar(horario)}
               className="peer sr-only"
             />
-            <span className="block rounded-lg border border-areia bg-white py-2 text-center text-sm font-medium text-tinta transition-colors peer-checked:border-musgo-700 peer-checked:bg-musgo-700 peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-terracota-600 hover:border-musgo-600">
+            <span className="block rounded-lg border border-borda-campo bg-white py-2 text-center text-sm font-medium text-tinta tabular-nums transition-colors peer-checked:border-musgo-700 peer-checked:bg-musgo-700 peer-checked:text-white peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-terracota-600 hover:border-musgo-600">
               {horario}
             </span>
           </label>

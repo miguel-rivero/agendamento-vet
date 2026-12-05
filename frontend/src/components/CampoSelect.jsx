@@ -15,7 +15,7 @@ export default function CampoSelect({ id, rotulo, valor, aoMudar, opcoes, erro, 
         aria-invalid={erro ? true : undefined}
         aria-describedby={idAjuda}
         className={`rounded-lg border bg-white px-3 py-2.5 text-base text-tinta ${
-          erro ? 'border-red-600' : 'border-areia hover:border-musgo-600'
+          erro ? 'border-red-600' : 'border-borda-campo hover:border-musgo-700'
         }`}
         {...resto}
       >

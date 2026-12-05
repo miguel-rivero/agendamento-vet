@@ -1,17 +1,39 @@
 @import "tailwindcss";
 
 /*
+  Fonte dos títulos: Literata (Google Fonts), hospedada no próprio projeto em public/fonts.
+  Assim o título tem a mesma cara em qualquer sistema (antes dependia da serifa do aparelho).
+  font-display: swap → o texto aparece na hora com a fonte reserva e troca quando a Literata carrega.
+*/
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/literata-600-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Literata";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/literata-600-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/*
   Tokens visuais do VetAgenda (Tailwind v4: @theme cria classes como
   bg-musgo-700, text-tinta, border-areia a partir destas variáveis).
-  Direção inicial: verde-musgo (cuidado, clínica) + terracota (calor, pets)
-  sobre fundo creme. Será refinada com /impeccable na Etapa 2 (docs/design.md).
+  Direção completa em docs/design.md.
 */
 @theme {
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --font-serif: "Literata", ui-serif, Georgia, serif;
 
   --color-creme: #fbf8f3;
-  --color-areia: #e6ddcf;
+  --color-areia: #e6ddcf;          /* divisórias e contornos decorativos */
+  --color-borda-campo: #8c8478;    /* contorno de campos: 3,7:1 no branco (WCAG 1.4.11) */
   --color-tinta: #1f2a2e;
   --color-tinta-suave: #4f5d61;
 
@@ -32,6 +54,21 @@
     color: var(--color-tinta);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    /* Partes que o navegador desenha também seguem a paleta */
+    accent-color: var(--color-musgo-700);
+    caret-color: var(--color-musgo-700);
+    scrollbar-color: var(--color-borda-campo) var(--color-creme);
+  }
+
+  ::selection {
+    background-color: var(--color-musgo-100);
+    color: var(--color-musgo-800);
+  }
+
+  /* Títulos quebram em linhas equilibradas, sem uma palavra sozinha no fim */
+  h1,
+  h2 {
+    text-wrap: balance;
   }
 
   /* Foco bem visível para quem navega pelo teclado (acessibilidade) */

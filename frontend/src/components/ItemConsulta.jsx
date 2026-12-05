@@ -10,7 +10,7 @@ export default function ItemConsulta({ consulta, mostrarTutor = false, children 
     <li className="flex flex-col gap-3 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
       <div className="flex gap-4">
         {/* Data em destaque, como numa agenda */}
-        <div className="w-24 shrink-0">
+        <div className="w-24 shrink-0 tabular-nums">
           <p className="font-semibold text-tinta">{formatarData(consulta.data_consulta)}</p>
           <p className="text-sm text-tinta-suave">{formatarHorario(consulta.horario)}</p>
         </div>
