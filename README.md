@@ -29,7 +29,15 @@ agendamento-vet/
 6. [Arquitetura](docs/06-arquitetura.md)
 
 ## Como rodar localmente
-_Será preenchido na Etapa 1._
+1. No Supabase, rode `database/schema.sql` no SQL Editor e desative a confirmação de e-mail (Authentication → Sign In / Providers → Email).
+2. No terminal:
+   ```zsh
+   cd frontend
+   npm install
+   cp .env.example .env   # preencha a URL e a chave publishable do Supabase
+   npm run dev            # http://localhost:5173
+   ```
+3. Cadastre-se pela aplicação e promova o primeiro admin com o comando comentado no fim do `schema.sql`.
 
 ## Aplicação publicada
 _Link da Vercel, preenchido na Etapa 2._

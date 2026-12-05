@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+/*
+  Tokens visuais do VetAgenda (Tailwind v4: @theme cria classes como
+  bg-musgo-700, text-tinta, border-areia a partir destas variáveis).
+  Direção inicial: verde-musgo (cuidado, clínica) + terracota (calor, pets)
+  sobre fundo creme. Será refinada com /impeccable na Etapa 2 (docs/design.md).
+*/
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+
+  --color-creme: #fbf8f3;
+  --color-areia: #e6ddcf;
+  --color-tinta: #1f2a2e;
+  --color-tinta-suave: #4f5d61;
+
+  --color-musgo-50: #f1f6f4;
+  --color-musgo-100: #dfece7;
+  --color-musgo-600: #3b7363;
+  --color-musgo-700: #2f5d50;
+  --color-musgo-800: #24483e;
+
+  --color-terracota-100: #f7e3da;
+  --color-terracota-600: #b5532f;
+  --color-terracota-700: #96432a;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-creme);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Foco bem visível para quem navega pelo teclado (acessibilidade) */
+  :focus-visible {
+    outline: 3px solid var(--color-terracota-600);
+    outline-offset: 2px;
+  }
+}
