@@ -20,3 +20,5 @@
 | RN16 | Cada consulta tem no máximo um prontuário. | `unique (id_consulta)` |
 | RN17 | O tutor lê apenas os prontuários dos próprios pets. | RLS SELECT via consulta → pet |
 | RN18 | O CRMV é único. | `unique (crmv)` |
+| RN19 | O tutor vê quais horários estão ocupados, sem ver de quem são. | Função `horarios_ocupados` (`security definer`) |
+| RN20 | Um veterinário desativado continua aparecendo no histórico de quem já foi atendido por ele. | RLS SELECT em `veterinarios` + função `vet_atendeu_meu_pet` (`security definer`) |

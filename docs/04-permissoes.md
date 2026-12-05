@@ -10,6 +10,9 @@
 | Trigger `handle_new_user` | Cria a linha em `perfis` (sempre `usuario`) quando alguém se cadastra em `auth.users`. |
 | Índice único parcial em `consultas` | Impede duas consultas ativas no mesmo veterinário, data e horário. |
 | Trigger de proteção em `consultas` | Se quem altera não é admin, só aceita `status` de `agendada` para `cancelada`, sem mudar nenhuma outra coluna. A RLS filtra **linhas**, não **colunas**, por isso esse trigger é necessário. |
+| `vet_atendeu_meu_pet(veterinario)` (`security definer`) | Diz se o veterinário já atendeu algum pet do usuário logado. É usada na policy de `veterinarios` no lugar de consultar `consultas` direto, o que quebra o ciclo `consultas → veterinarios → consultas` ("infinite recursion detected in policy"). |
+| `horarios_ocupados(veterinario, data)` (`security definer`) | Devolve só os horários ocupados (sem dados pessoais), para o tutor ver os horários livres. Ele não enxerga as consultas de outros tutores. |
+| `GRANT`s | Dizem o que a API (`authenticated`) pode **tentar** em cada tabela. O RLS decide **em quais linhas**. O `anon` (sem login) não recebe nada. |
 
 Legenda: ✅ permitido · ❌ negado · "próprio" = linha ligada a `auth.uid()`
 
@@ -32,7 +35,7 @@ Legenda: ✅ permitido · ❌ negado · "próprio" = linha ligada a `auth.uid()`
 ## veterinarios
 | Ação | usuario | admin | Como o banco garante |
 |---|---|---|---|
-| SELECT | ✅ só ativos | ✅ todos | `ativo = true or is_admin()` |
+| SELECT | ✅ ativos + os que já atenderam seus pets | ✅ todos | `ativo or is_admin() or vet_atendeu_meu_pet(id_veterinario)`, para o histórico continuar mostrando o nome |
 | INSERT | ❌ | ✅ | `with check (is_admin())` |
 | UPDATE (inclui desativar) | ❌ | ✅ | `using (is_admin())` |
 | DELETE | ❌ | ✅ sem consultas | `using (is_admin())` e FK `restrict` |
