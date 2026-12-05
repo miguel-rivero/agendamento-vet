@@ -3,12 +3,14 @@ import Botao from './Botao'
 
 // Janela de confirmação usando o <dialog> nativo do HTML:
 // ele já prende o foco dentro da janela e fecha com Esc (acessível sem biblioteca).
-// Props: aberto (boolean), titulo, children (texto), carregando, aoConfirmar, aoCancelar.
-export default function ConfirmarExclusao({
+// Serve para excluir (pets, veterinários) e para cancelar consultas: os textos vêm por props.
+export default function DialogoConfirmacao({
   aberto,
   titulo,
   children,
   textoConfirmar = 'Excluir',
+  textoCarregando = 'Excluindo…',
+  textoVoltar = 'Cancelar',
   carregando = false,
   aoConfirmar,
   aoCancelar,
@@ -40,11 +42,11 @@ export default function ConfirmarExclusao({
       </h2>
       <div className="mt-2 text-tinta-suave">{children}</div>
       <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
-        {/* "Cancelar" vem primeiro no foco: a opção segura é a padrão */}
+        {/* O botão de voltar vem primeiro no foco: a opção segura é a padrão */}
         <Botao variante="secundario" onClick={aoCancelar} disabled={carregando}>
-          Cancelar
+          {textoVoltar}
         </Botao>
-        <Botao variante="perigo" onClick={aoConfirmar} carregando={carregando} textoCarregando="Excluindo…">
+        <Botao variante="perigo" onClick={aoConfirmar} carregando={carregando} textoCarregando={textoCarregando}>
           {textoConfirmar}
         </Botao>
       </div>

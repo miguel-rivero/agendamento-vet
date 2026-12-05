@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import Botao from '../../components/Botao'
 import CabecalhoPagina from '../../components/CabecalhoPagina'
 import Carregando from '../../components/Carregando'
-import ConfirmarExclusao from '../../components/ConfirmarExclusao'
+import DialogoConfirmacao from '../../components/DialogoConfirmacao'
 import EstadoErro from '../../components/EstadoErro'
 import EstadoVazio from '../../components/EstadoVazio'
 import Mensagem from '../../components/Mensagem'
@@ -139,7 +139,7 @@ export default function Veterinarios() {
 
       {renderizarConteudo()}
 
-      <ConfirmarExclusao
+      <DialogoConfirmacao
         aberto={Boolean(vetParaExcluir)}
         titulo={`Excluir ${vetParaExcluir?.nome ?? 'veterinário'}?`}
         carregando={exclusao.isPending}
@@ -147,7 +147,7 @@ export default function Veterinarios() {
         aoConfirmar={() => exclusao.mutate(vetParaExcluir)}
       >
         Esta ação não pode ser desfeita. Se ele já tiver consultas, o banco vai recusar; nesse caso, desative-o.
-      </ConfirmarExclusao>
+      </DialogoConfirmacao>
     </section>
   )
 }

@@ -14,6 +14,17 @@ export async function listarVeterinarios() {
   return data
 }
 
+// Para o agendamento: só quem está ativo
+export async function listarVeterinariosAtivos() {
+  const { data, error } = await supabase
+    .from('veterinarios')
+    .select(colunas)
+    .eq('ativo', true)
+    .order('nome')
+  if (error) throw error
+  return data
+}
+
 export async function buscarVeterinario(idVeterinario) {
   const { data, error } = await supabase
     .from('veterinarios')

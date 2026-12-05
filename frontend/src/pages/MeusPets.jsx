@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import Botao from '../components/Botao'
 import CabecalhoPagina from '../components/CabecalhoPagina'
 import Carregando from '../components/Carregando'
-import ConfirmarExclusao from '../components/ConfirmarExclusao'
+import DialogoConfirmacao from '../components/DialogoConfirmacao'
 import EstadoErro from '../components/EstadoErro'
 import EstadoVazio from '../components/EstadoVazio'
 import Mensagem from '../components/Mensagem'
@@ -115,7 +115,7 @@ export default function MeusPets() {
 
       {renderizarConteudo()}
 
-      <ConfirmarExclusao
+      <DialogoConfirmacao
         aberto={Boolean(petParaExcluir)}
         titulo={`Excluir ${petParaExcluir?.nome ?? 'pet'}?`}
         carregando={exclusao.isPending}
@@ -123,7 +123,7 @@ export default function MeusPets() {
         aoConfirmar={() => exclusao.mutate(petParaExcluir)}
       >
         Esta ação não pode ser desfeita. Pets com consultas registradas não podem ser excluídos.
-      </ConfirmarExclusao>
+      </DialogoConfirmacao>
     </section>
   )
 }

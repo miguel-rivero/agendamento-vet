@@ -7,6 +7,13 @@ export const ESPECIES = [
   { valor: 'outro', rotulo: 'Outro' },
 ]
 
+// Mesmos valores do "check" de consultas.status
+export const STATUS_CONSULTA = [
+  { valor: 'agendada', rotulo: 'Agendada' },
+  { valor: 'realizada', rotulo: 'Realizada' },
+  { valor: 'cancelada', rotulo: 'Cancelada' },
+]
+
 export function rotuloEspecie(valor) {
   return ESPECIES.find((especie) => especie.valor === valor)?.rotulo ?? valor
 }
