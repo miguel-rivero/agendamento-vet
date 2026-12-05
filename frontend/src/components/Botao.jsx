@@ -11,12 +11,13 @@ export default function Botao({
   carregando = false,
   textoCarregando = 'Aguarde…',
   className = '',
+  disabled = false,
   ...resto
 }) {
   return (
     <button
       type={type}
-      disabled={carregando || resto.disabled}
+      disabled={carregando || disabled}
       className={`${classesBotao(variante)} ${className}`}
       {...resto}
     >

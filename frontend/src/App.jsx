@@ -6,7 +6,9 @@ import Inicio from './pages/Inicio'
 import MeusPets from './pages/MeusPets'
 import MinhasConsultas from './pages/MinhasConsultas'
 import NaoEncontrada from './pages/NaoEncontrada'
+import PetEditar from './pages/PetEditar'
 import ConsultasAdmin from './pages/admin/ConsultasAdmin'
+import VeterinarioEditar from './pages/admin/VeterinarioEditar'
 import Veterinarios from './pages/admin/Veterinarios'
 import RotaAdmin from './routes/RotaAdmin'
 import RotaPrivada from './routes/RotaPrivada'
@@ -27,6 +29,9 @@ export default function App() {
         {/* Exigem login */}
         <Route element={<RotaPrivada />}>
           <Route path="pets" element={<MeusPets />} />
+          {/* O mesmo componente atende criar e editar */}
+          <Route path="pets/novo" element={<PetEditar />} />
+          <Route path="pets/:id/editar" element={<PetEditar />} />
           <Route path="consultas" element={<MinhasConsultas />} />
 
           {/* Só admin */}
@@ -34,6 +39,8 @@ export default function App() {
             <Route index element={<Navigate to="consultas" replace />} />
             <Route path="consultas" element={<ConsultasAdmin />} />
             <Route path="veterinarios" element={<Veterinarios />} />
+            <Route path="veterinarios/novo" element={<VeterinarioEditar />} />
+            <Route path="veterinarios/:id/editar" element={<VeterinarioEditar />} />
           </Route>
         </Route>
 
